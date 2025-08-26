@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit User</title>
+</head>
+<body>
+  <h1>Edit <%= user.name %></h1>
+  
+  <form method="post" action="/users/update/<%= user.id %>">
+   <input type="text" name="Name" value="<%= user.name %>" placeholder="Name" required>
+   <input type="email" name="Email" value="<%= user.email %>" placeholder="Email" required>
+   <input type="password" name="password" value="<%= user.password %>" placeholder="Password" required>
+   <input type="number" name="Age" value="<%= user.age %>" placeholder="Age" required>
+   <button type="submit"></button>
+  </form>
+</body>
+</html>

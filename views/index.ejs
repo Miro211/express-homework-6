@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Users</title>
+</head>
+<body>
+  <h1>Users List</h1>
+
+  <form method="get" action="/users">
+    <input type="text" name="name" placeholder="Search by name">
+    <select name="sort">
+      <option value="">Sort</option>
+      <option value="asc">Age Asc</option>
+      <option value="desc">Age Desc</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+
+  <a href="/users/register">Register</a> | <a href="/users/login">Login</a>
+
+  <ul>
+    <% users.forEach(user => { %>
+      <li>
+        <%= user.name %> (<%= user.age %> years)
+        - <%= user.email %>
+        <form action="/users/delete/<%= user.id %>" method="post" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+        <a href="/users/edit/<%= user.id %>">Edit</a>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
